@@ -438,6 +438,7 @@ heating-curve graphs.
 | --- | --- | --- |
 | Standard dashboard | A247.1 | `dashboards/ecl310-dashboard.yaml`, helper `dashboards/ecl310-helpers.yaml` |
 | Weekly program | A247.1 | `dashboards/ecl310-weekly-program.yaml` |
+| Weekly program | P330.7 | `dashboards/p330-7/ecl310-p330-7-weekly-program.yaml` |
 | P330.7 dashboard | P330.7 | `dashboards/p330-7/ecl310-p330-7-dashboard.yaml`, helpers `dashboards/p330-7/ecl310-p330-7-helpers.yaml` |
 
 The standard dashboard has a standard view (temperatures, setpoints, operating states, history) and

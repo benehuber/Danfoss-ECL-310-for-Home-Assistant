@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+### Added
+
+- **Dashboard for the P330.7 weekly program** (`dashboards/p330-7/ecl310-p330-7-weekly-program.yaml`):
+  both heating circuits with a day overview, one card per weekday and the import buttons. The
+  entity ids were checked against a P330.7 running 1.4.0-beta.8 (98 entities).
+
 ## [1.4.0-beta.8] - 2026-12-15
 
 Pre-release. The weekly program of P330.7 was read from the controller's interface but not yet

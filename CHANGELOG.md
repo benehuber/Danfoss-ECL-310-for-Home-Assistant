@@ -6,6 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [1.4.0-beta.9] - 2026-12-15
+
+Pre-release. Adds a dashboard for the weekly program of P330.7; the integration code is unchanged
+from 1.4.0-beta.8.
+
 ### Added
 
 - **Dashboard for the P330.7 weekly program** (`dashboards/p330-7/ecl310-p330-7-weekly-program.yaml`):

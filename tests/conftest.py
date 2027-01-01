@@ -34,11 +34,10 @@ HOST = "192.0.2.10"
 @pytest.fixture
 def network() -> Iterator[SimulatedNetwork]:
     """Replace every Modbus connection of Home Assistant with a simulated one."""
+    from homeassistant.components.modbus import connection
+
     simulated = SimulatedNetwork()
-    with patch(
-        "homeassistant.components.modbus.connection.ModbusConnection",
-        simulated.connect,
-    ):
+    with patch.object(connection, "ModbusConnection", simulated.connect):
         yield simulated
 
 

@@ -1,3 +1,4 @@
 pytest-homeassistant
+pytest-github-actions-annotate-failures
 modbus-connection[tmodbus]
 pymodbus

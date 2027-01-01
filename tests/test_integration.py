@@ -276,6 +276,8 @@ async def test_a_weekly_program_cell_is_written(
     assert controller.writes == [(3109, 530)]
 
 
+# The schedule helper keeps a timer for its next change.
+@pytest.mark.parametrize("expected_lingering_timers", [True])
 async def test_a_schedule_helper_is_imported(
     hass: HomeAssistant, controller: SimulatedEcl310
 ) -> None:
@@ -293,8 +295,13 @@ async def test_a_schedule_helper_is_imported(
     )
     entry = _entry(hass)
     await _setup(hass, entry)
-    device = dr.async_get(hass).async_get_device(identifiers={(DOMAIN, entry.entry_id)})
-    assert device is not None
+    device = next(
+        device
+        for device in dr.async_entries_for_config_entry(
+            dr.async_get(hass), entry.entry_id
+        )
+        if (DOMAIN, entry.entry_id) in device.identifiers
+    )
 
     async def import_program(
         dry_run: bool, data: dict[str, Any], target: dict[str, Any] | None
